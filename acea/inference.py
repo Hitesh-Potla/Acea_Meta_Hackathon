@@ -13,7 +13,7 @@ import logging
 import random
 from typing import Dict, Any
 
-from openai import OpenAI
+from groq import Groq
 from env.environment import ACEAEnvironment
 from env.models import Action, ActionType, Priority
 
@@ -28,9 +28,9 @@ logger = logging.getLogger("ACEA-Inference")
 # deterministic internal state for reproducible logs and environment sampling
 random.seed(42)
 
-# ─── OpenAI Client ─────────────────────────────────────────────────
-client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
-MODEL = os.environ.get("OPENAI_MODEL", "gpt-4o")
+# ─── Groq Client ──────────────────────────────────────────────────
+client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
+MODEL = os.environ.get("GROQ_MODEL", "llama-3.1-8b-instant")
 
 SYSTEM_PROMPT = """You are an expert Site Reliability Engineer (SRE) and Incident Commander.
 You are operating inside an enterprise environment simulation and must respond to alerts, logs, and incidents.
@@ -114,7 +114,7 @@ def obs_to_prompt(obs: Dict[str, Any]) -> str:
 
 
 def call_agent(obs: Dict[str, Any]) -> Action:
-    """Call OpenAI and parse the action."""
+    """Call Groq and parse the action."""
     prompt = obs_to_prompt(obs)
     response = client.chat.completions.create(
         model=MODEL,
@@ -270,7 +270,7 @@ def main():
 
 
 if __name__ == "__main__":
-    if not os.environ.get("OPENAI_API_KEY"):
-        print("ERROR: OPENAI_API_KEY environment variable not set.")
+    if not os.environ.get("GROQ_API_KEY"):
+        print("ERROR: GROQ_API_KEY environment variable not set.")
         sys.exit(1)
     main()

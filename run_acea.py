@@ -19,10 +19,10 @@ def run_backend(host: str = "0.0.0.0", port: int = 7860, reload: bool = False) -
     uvicorn.run("backend.main:app", host=host, port=port, reload=reload)
 
 
-def run_inference(openai_key: str | None = None) -> None:
+def run_inference(groq_key: str | None = None) -> None:
     """Run the ACEA inference script."""
-    if openai_key:
-        os.environ["OPENAI_API_KEY"] = openai_key
+    if groq_key:
+        os.environ["GROQ_API_KEY"] = groq_key
 
     import inference
 
@@ -44,7 +44,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--host", default="0.0.0.0", help="Backend host address.")
     parser.add_argument("--port", type=int, default=7860, help="Backend port.")
     parser.add_argument("--reload", action="store_true", help="Enable backend reload mode.")
-    parser.add_argument("--openai-key", help="Optional OpenAI API key for inference.")
+    parser.add_argument("--groq-key", help="Optional Groq API key for inference.")
     return parser.parse_args()
 
 
@@ -53,4 +53,4 @@ if __name__ == "__main__":
     if args.command == "backend":
         run_backend(host=args.host, port=args.port, reload=args.reload)
     elif args.command == "inference":
-        run_inference(openai_key=args.openai_key)
+        run_inference(groq_key=args.groq_key)

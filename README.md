@@ -2,7 +2,7 @@
 title: ACEA - Autonomous Enterprise ChaosOps Arena
 emoji: 🔥
 colorFrom: red
-colorTo: orange
+colorTo: red
 sdk: docker
 app_port: 7860
 ---
